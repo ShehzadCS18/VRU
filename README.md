@@ -1,12 +1,32 @@
-# VRU
-# GitHub Repository Structure and Reproducibility Information
+# Edge-Optimized Transformer for IoT-Enabled Vulnerable Road User Safety in Smart Transportation Systems
 
-This repository provides the official implementation resources for the proposed framework. It is designed to support reproducibility, independent validation, and future research. The repository will be maintained and updated with the source code, dataset access instructions, trained models, experimental protocols, and implementation details associated with the paper.
+Official repository accompanying the paper:
+
+**Edge-Optimized Transformer for IoT-Enabled Vulnerable Road User Safety in Smart Transportation Systems**
+
+---
+
+## Overview
+
+This repository provides the official implementation, datasets, trained models, experimental protocols, and reproducibility resources associated with our work on communication-aware Vulnerable Road User (VRU) safety in intelligent transportation systems.
+
+The proposed framework combines:
+
+* Edge-optimized Transformer-based VRU detection
+* IoT-enabled smart transportation infrastructure
+* Communication-aware pedestrian signaling
+* Adaptive traffic signal control
+* VRU prioritization protocols
+* Edge deployment for resource-constrained environments
+
+The goal is to support future research on intelligent crosswalks, smart transportation systems, edge AI, and communication-aware traffic management.
+
+---
 
 ## Repository Structure
 
 ```bash
-project-repository/
+VRU-Safety-Framework/
 │
 ├── README.md
 ├── LICENSE
@@ -19,8 +39,10 @@ project-repository/
 │   └── evaluation_config.yaml
 │
 ├── data/
-│   ├── README.md
-│   ├── dataset_structure.md
+│   ├── dataset_description.md
+│   ├── dataset_statistics.md
+│   ├── class_definitions.md
+│   ├── annotation_guidelines.md
 │   ├── sample_annotations/
 │   └── splits/
 │       ├── train.txt
@@ -35,104 +57,132 @@ project-repository/
 │   ├── losses/
 │   └── utils/
 │
-├── scripts/
-│   ├── train.sh
-│   ├── evaluate.sh
-│   ├── inference.sh
-│   └── reproduce_results.sh
-│
 ├── checkpoints/
-│   └── README.md
+│   ├── pretrained_models/
+│   └── optimized_models/
+│
+├── communication_framework/
+│   ├── architecture/
+│   ├── signal_control/
+│   ├── communication_protocols/
+│   └── deployment_examples/
+│
+├── vru_prioritization/
+│   ├── prioritization_protocols.md
+│   ├── adaptive_signaling.md
+│   ├── crossing_time_estimation.md
+│   └── example_scenarios/
+│
+├── edge_deployment/
+│   ├── raspberry_pi5/
+│   ├── jetson_orin_nano/
+│   ├── latency_benchmarks/
+│   └── deployment_guidelines/
 │
 ├── results/
 │   ├── quantitative_results/
 │   ├── qualitative_results/
+│   ├── confusion_matrices/
+│   ├── robustness_analysis/
 │   └── logs/
 │
 ├── protocols/
 │   ├── training_protocol.md
 │   ├── evaluation_protocol.md
+│   ├── robustness_protocol.md
+│   ├── edge_benchmark_protocol.md
 │   └── reproducibility_checklist.md
 │
 └── docs/
     ├── installation.md
     ├── usage.md
+    ├── deployment.md
+    ├── reproducibility.md
     └── citation.md
 ```
 
-## Data Organization
+---
 
-The dataset should be organized in a standard structure to support training, validation, and testing. A generalized format is shown below:
+## Dataset
 
-```bash
-data/
-│
-├── images/
-│   ├── train/
-│   ├── val/
-│   └── test/
-│
-├── annotations/
-│   ├── train/
-│   ├── val/
-│   └── test/
-│
-├── labels/
-│   ├── train/
-│   ├── val/
-│   └── test/
-│
-└── splits/
-    ├── train.txt
-    ├── val.txt
-    └── test.txt
-```
+The repository includes resources related to the proposed VRU dataset consisting of six categories:
 
-Each split file contains the list of samples used for training, validation, and testing. The annotation format, label definition, and dataset preparation instructions will be provided in `data/README.md`.
+* Adult Pedestrians
+* Child Pedestrians
+* Elderly Pedestrians
+* Impaired Users
+* Wheelchair Users
+* Pedestrians with Pets
 
-## Main Repository Components
+Detailed dataset statistics, annotation formats, class definitions, and data preparation guidelines are provided within the repository.
 
-### 1. Source Code
+---
 
-The `src/` directory contains the main implementation, including model definitions, dataset loaders, training modules, evaluation scripts, loss functions, and utility functions.
+## Communication-Aware Framework
 
-### 2. Configuration Files
+Beyond object detection, this repository includes the system-level framework proposed in the paper for communication-aware VRU safety.
 
-The `configs/` directory includes configuration files for model architecture, training settings, and evaluation parameters. These files are provided to ensure that experiments can be reproduced using the same settings reported in the paper.
+Resources include:
 
-### 3. Training and Evaluation Scripts
+* Smart crosswalk architecture
+* Edge-to-signal communication workflow
+* Traffic management integration
+* Adaptive pedestrian signaling protocols
+* Infrastructure-assisted decision-making mechanisms
 
-The `scripts/` directory includes executable scripts for training, testing, inference, and result reproduction. These scripts provide a simple way to reproduce the reported results.
+---
 
-Example:
+## VRU Prioritization Protocols
 
-```bash
-bash scripts/train.sh
-bash scripts/evaluate.sh
-bash scripts/inference.sh
-```
+The repository includes the VRU prioritization protocols proposed in the paper.
 
-### 4. Trained Models
+The protocols consider:
 
-The `checkpoints/` directory will include links or instructions for accessing trained model weights. Due to file size limitations, large model files may be hosted through an external storage service, with access links provided in the repository.
+* VRU category
+* Mobility characteristics
+* Crossing behavior
+* Group size
+* Vehicle density
+* Environmental conditions
+* Predicted crossing duration
 
-### 5. Experimental Protocols
+Example scenarios include:
 
-The `protocols/` directory provides detailed information on the training setup, evaluation procedure, dataset splits, hyperparameters, and reproducibility checklist. This ensures that the reported experiments can be independently verified.
+* Elderly pedestrians requiring extended crossing times
+* Children crossing individually or in groups
+* Wheelchair users requiring additional safety margins
+* Peak-hour traffic conditions
+* Adverse weather situations
 
-### 6. Results
+---
 
-The `results/` directory contains quantitative results, qualitative visualizations, and logs generated during evaluation. These materials are included to support comparison with the results reported in the paper.
+## Experimental Reproducibility
 
-## Reproducibility Statement
+To facilitate reproducibility and future research, this repository provides:
 
-To support transparency and reproducibility, this repository will provide the complete source code, dataset access instructions, trained models, configuration files, experimental protocols, and documentation required to reproduce the results reported in the paper. The repository will be updated periodically to improve usability, documentation, and compatibility with future software versions.
+* Complete source code
+* Trained model weights
+* Configuration files
+* Experimental protocols
+* Dataset preparation instructions
+* Hyperparameter settings
+* Evaluation scripts
+* Robustness testing procedures
+* Edge deployment benchmarks
+* Computational efficiency analysis
+
+All experiments reported in the paper can be reproduced using the resources provided in this repository.
+
+---
 
 ## Citation
 
-If you use this repository, dataset, trained models, or experimental protocols in your research, please cite the associated paper:
+If you use this repository, dataset, trained models, or experimental protocols in your research, please cite:
 
-```bibtex
 
-}
-```
+
+---
+
+## Acknowledgement
+
+This work was supported by the Regional Innovation System Education (RISE) through the Seoul RISE Center, funded by the Ministry of Education (MOE) and the Seoul Metropolitan Government.
